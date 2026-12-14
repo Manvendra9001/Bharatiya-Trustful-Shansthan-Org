@@ -1,184 +1,24 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bharatiya Trustful Sansthan</title>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-@media(max-width:800px) and (min-width:501px){
-  .hero{grid-template-columns:1.2fr 1fr;gap:16px;padding:30px 5%}
-  .illustration{padding:12px}
-  .values{gap:18px}
-}
-:root{--blue:#1740d6;--ink:#232838;--yellow:#ffd45c}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font:16px/1.7 Poppins,sans-serif;color:var(--ink);background:#fafbfc}
-img{display:block;max-width:100%;object-fit:cover}
-header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 8%;background:#fff;box-shadow:0 2px 16px #0000000d}
-header img{height:50px}
-nav{display:flex;align-items:center;gap:28px}
-nav a{color:var(--ink);text-decoration:none;font-weight:500}
-.btn{display:inline-block;padding:8px 26px;margin:6px 8px 0 0;border:2px solid var(--blue);border-radius:40px;background:var(--blue);color:#fff;font:700 1.25rem Caveat,cursive;text-decoration:none;cursor:pointer}
-nav a.btn{color:#fff}
-.outline{background:transparent;color:var(--blue)}
-section{padding:80px 8%;scroll-margin-top:70px}
-h1{font-size:clamp(2.3rem,5vw,4rem);line-height:1.2;margin-bottom:20px}
-h2{font-size:clamp(1.7rem,3.5vw,2.4rem);margin-bottom:14px}
-h3{font-size:1.1rem;line-height:1.4;margin:10px 0 6px}
-p{margin-bottom:14px}
-.mark{background:linear-gradient(transparent 75%,var(--yellow) 75%,var(--yellow) 92%,transparent 92%)}
-.center{text-align:center}
-.soft{background:#f0f5f1}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-top:40px;background:linear-gradient(120deg,#fff 40%,#e6f4fb)}
-.values{display:flex;gap:40px;list-style:none;margin-top:34px;font-size:1.8rem;text-align:center}
-.values span{display:block;font-size:.9rem;font-weight:700;color:var(--blue)}
-.illustration{width:100%;max-width:480px;margin:auto;aspect-ratio:1;object-fit:contain;padding:28px;border-radius:50%;background:#fff;box-shadow:0 14px 40px #0000001a}
-.who{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.collage{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:110px;grid-auto-flow:dense;gap:14px}
-.collage>*{width:100%;height:100%;border-radius:16px}
-.collage .tall{grid-row:span 2}
-.badge{display:grid;place-content:center;text-align:center;background:#3f7d57;color:#fff;font-size:.8rem}
-.badge strong{font-size:2rem}
-.grid{display:grid;gap:22px;margin-top:30px}
-.four{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.tile{padding:30px 20px;border-radius:18px}
-.tile i{display:grid;place-items:center;width:60px;height:60px;margin:auto;border-radius:50%;background:#fff;font-style:normal;font-size:1.7rem}
-.pink{background:#ffd3d6}
-.green{background:#3f7d57;color:#fff}
-.blue{background:#d3f0fc}
-.yellow{background:#ffe9b8}
-article{background:#fff;padding:14px;border-radius:18px;box-shadow:0 8px 26px #0000000f}
-article img{width:100%;height:200px;border-radius:12px}
-.member{padding:30px 22px}
-.member b{display:grid;place-items:center;width:80px;height:80px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#0d1b4c,var(--blue));color:#fff;font-size:1.4rem}
-form{display:grid;gap:14px;max-width:520px;margin:24px auto 0;text-align:left}
-label{display:grid;gap:4px;font-weight:500}
-input,textarea{font:inherit;padding:11px 14px;border:1px solid #cbd2e1;border-radius:12px}
-button:disabled{opacity:.5}
-.cta{margin:0 5% 60px;border-radius:30px;text-align:center;color:#fff;background:linear-gradient(135deg,#0d1b4c,var(--blue))}
-footer{text-align:center;padding:28px;background:#0d1b4c;color:#cdd6f6}
-@media(max-width:800px){.hero,.who{grid-template-columns:1fr}nav a:not(.btn){display:none}}
-</style>
-</head>
-<body>
-
-<header>
-  <a href="#home"><img src="logo.png" alt="Bharatiya Trustful Sansthan"></a>
-  <nav>
-    <a href="#home">Home</a><a href="#about">About</a><a href="#programs">Programs</a><a href="#team">Team</a><a href="#volunteer">Volunteer</a>
-    <a class="btn" href="#donate">Donate Now →</a>
-  </nav>
-</header>
-
-<section class="hero" id="home">
-  <div>
-    <h1>Give Every Child A <span class="mark">Brighter Future</span></h1>
-    <p>We strengthen foundational learning and skills so that underprivileged children can live with dignity.</p>
-    <a class="btn" href="#donate">Donate Now →</a>
-    <a class="btn outline" href="#programs">Our Programs →</a>
-    <ul class="values"><li>❤️<span>Care</span></li><li>🌱<span>Growth</span></li><li>🎓<span>Education</span></li></ul>
-  </div>
-  <div>
-    <img class="illustration" src="hero.png" alt="Two children reading above an open book, with gears and rising arrows">
-  </div>
-</section>
-
-<section class="who" id="about">
-  <div class="collage">
-    <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=900&q=75" alt="A boy writing">
-    <img class="tall" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=900&q=75" alt="A classroom">
-    <img class="tall" src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?w=900&q=75" alt="Children sitting together">
-    <div class="badge"><strong>5–14</strong>Age group for learning</div>
-  </div>
-  <div>
-    <h2><span class="mark">Who We Are</span></h2>
-    <p><strong>Bharatiya Trustful Sansthan</strong> believes every child deserves quality education, equal opportunities and the confidence to dream beyond their circumstances.</p>
-    <p><strong>Our vision:</strong> a society where every child can learn, gain meaningful skills and thrive in their community.</p>
-    <a class="btn outline" href="#programs">Learn More →</a>
-  </div>
-</section>
-
-<section class="center" id="programs">
-  <h2><span class="mark">What We Do</span></h2>
-  <p>Programs that work together to build brighter futures.</p>
-  <div class="grid four">
-    <div class="tile pink"><i>📚</i><h3>Remedial Learning</h3><p>Reading, writing and numeracy.</p></div>
-    <div class="tile green"><i>💻</i><h3>Skills Awareness</h3><p>Digital, cyber safety and money skills.</p></div>
-    <div class="tile blue"><i>🛠️</i><h3>Vocational Training</h3><p>Job-ready trade skills.</p></div>
-    <div class="tile yellow"><i>🤝</i><h3>Social Needs</h3><p>Support for families in need.</p></div>
-  </div>
-</section>
-
-<section class="soft">
-  <h2><span class="mark">Our Projects</span></h2>
-  <div class="grid three">
-    <article><img src="https://images.unsplash.com/photo-1649386525679-214da4fa6676?w=900&q=75" alt="A girl with a book"><h3>Education for All</h3><p>Structured learning with trained community educators, in Hindi and regional languages.</p></article>
-    <article><img src="https://images.unsplash.com/photo-1588075592405-d3d4f0846961?w=900&q=75" alt="Children listening to a story"><h3>Safe Digital Future</h3><p>Computer awareness, online safety and protection from digital fraud.</p></article>
-    <article><img src="https://images.unsplash.com/photo-1540151812223-c30b3fab58e6?w=900&q=75" alt="A boy reading"><h3>Community Care</h3><p>Health and hygiene drives, essential supplies and crisis support.</p></article>
-  </div>
-</section>
-
-<section class="center" id="team">
-  <h2><span class="mark">Meet Our Team</span></h2>
-  <p>The people behind the mission.</p>
-  <div class="grid three">
-    <article class="member"><b>BY</b><h3>Bharat Singh Yadav</h3><p><strong>Founder &amp; Executive Director</strong></p><p>Over 10 years as a government consultant for skills development and a CSR consultant in education.</p></article>
-    <article class="member"><b>VY</b><h3>Vishavas Yadav</h3><p><strong>Director of Programs</strong></p><p>Expert in curriculum design and vocational training, with NGO experience across five Indian states.</p></article>
-    <article class="member"><b>KA</b><h3>Keshav Arora</h3><p><strong>Secretary &amp; Head of Community Outreach</strong></p><p>Leads our field teams and builds trust with families.</p></article>
-  </div>
-</section>
-
-<section class="center soft" id="volunteer">
-  <h2><span class="mark">Volunteer With Us</span></h2>
-  <p>Your message is encrypted before it leaves your device.</p>
-  <form id="volunteerForm">
-    <label>Name<input id="name" maxlength="100" required></label>
-    <label>Phone or email<input id="reach" maxlength="100" required></label>
-    <label>Your message<textarea id="message" rows="5" maxlength="3000" required></textarea></label>
-    <button class="btn" type="submit">Send</button>
-    <p id="status"></p>
-  </form>
-</section>
-
-<section class="cta" id="donate">
-  <h2>Help a child build their future</h2>
-  <p>Online donations are coming soon.</p>
-</section>
-
-<footer>© 2026 Bharatiya Trustful Sansthan · Knowledge. Skills. Dignity.</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/openpgp@6.3.3/dist/openpgp.min.js" integrity="sha384-jKDuyUFRJ2AxmzMjqWxr0OAs3+6BqnZdQLftfRT1KEXtBjeUgg1rX8rI0bvd/z9f" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
-<script>
-const db = supabase.createClient('https://iibanlvbbszfjuacstak.supabase.co', 'sb_publishable_LHwBW8B4TeXCqDN8w3vfCw_4ysglbGn', { auth: { persistSession: false } });
-const form = document.getElementById('volunteerForm');
-const statusText = document.getElementById('status');
-const value = id => document.getElementById(id).value;
-
-form.addEventListener('submit', async event => {
-  event.preventDefault();
-  const button = form.querySelector('button');
-  button.disabled = true;
-  statusText.textContent = 'Encrypting…';
-  try {
-    const keys = await db.rpc('public_keys');
-    if (keys.error || !keys.data.length) throw new Error('no founder key available');
-    const encryptionKeys = await Promise.all(keys.data.map(k => openpgp.readKey({ armoredKey: k })));
-    const text = `Name: ${value('name')}\nContact: ${value('reach')}\n\n${value('message')}`;
-    const secret = await openpgp.encrypt({ message: await openpgp.createMessage({ text }), encryptionKeys });
-    const { error } = await db.from('messages').insert({ secret });
-    if (error) throw error;
-    form.reset();
-    statusText.textContent = 'Thank you! Your message was sent securely.';
-  } catch (e) {
-    statusText.textContent = 'Not sent. Please try again later.';
-    console.error(e);
-  }
-  button.disabled = false;
-});
-</script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bharatiya Trustful Sansthan</title>
+    <meta
+      name="description"
+      content="Empowering underprivileged children through education and skills, building futures rooted in dignity, purpose and hope."
+    />
+    <link rel="icon" type="image/png" sizes="250x103" href="/logo.png?v=2" />
+    <link rel="shortcut icon" type="image/png" href="/logo.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

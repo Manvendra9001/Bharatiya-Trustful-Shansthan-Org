@@ -1,0 +1,30 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# vite build output
+/dist
+/dist-ssr
+*.local
+
+# python / django
+backend/.venv
+backend/db.sqlite3
+**/__pycache__/
+*.pyc
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env files
+.env*
+!.env.example
+backend/.env*
+!backend/.env.example
