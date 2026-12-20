@@ -3,6 +3,8 @@ import time
 
 import razorpay
 from django.conf import settings
+from django.core.validators import validate_email
+from django.core.exceptions import ValidationError
 from django.contrib.auth import authenticate, get_user_model
 from django.db.models import Q
 from django.utils.decorators import method_decorator
@@ -166,6 +168,20 @@ class EncryptedMessageListCreateView(APIView):
         )
 
 
+class EncryptedMessageDetailView(APIView):
+    permission_classes = [IsAuthenticated, IsFounder]
+
+    def delete(self, request, message_id):
+        message = EncryptedMessage.objects.filter(pk=message_id).first()
+        if message is None:
+            return Response(
+                {'error': 'Message not found.'},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+        message.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
 class DonationListView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -204,6 +220,26 @@ class CreateRazorpayOrderView(APIView):
                 {'error': 'Donor name and email are required.'},
                 status=status.HTTP_400_BAD_REQUEST,
             )
+
+        try:
+            validate_email(donor_email)
+        except ValidationError:
+            return Response(
+                {'error': 'Enter a valid email address.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if donor_phone:
+            phone_digits = ''.join(character for character in donor_phone if character.isdigit())
+            if (
+                not phone_digits.isascii()
+                or not 7 <= len(phone_digits) <= 15
+                or any(character not in '+0123456789 ().-' for character in donor_phone)
+            ):
+                return Response(
+                    {'error': 'Enter a valid phone number.'},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
 
         client, key_id = _get_razorpay_client()
         if not client:

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import * as openpgp from 'openpgp';
 import { apiRequest } from '@/lib/api';
+import { isValidPhoneOrEmail } from '@/lib/contactValidation';
 
 export default function EncryptedMessageForm({
   sourceLabel = 'Volunteer Form',
@@ -15,15 +16,22 @@ export default function EncryptedMessageForm({
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (!isValidPhoneOrEmail(reach)) {
+      setStatus({ type: 'error', text: 'Enter a valid email address or phone number.' });
+      return;
+    }
     setSubmitting(true);
-    setStatus({ type: '', text: 'Encrypting…' });
+    setStatus({ type: '', text: 'Loading encryption key…' });
 
     try {
-      const { public_keys: publicKeys } = await apiRequest('/api/keys/public/');
+      const { public_keys: publicKeys } = await apiRequest('/api/keys/public/', {
+        signal: AbortSignal.timeout(20000),
+      });
       if (!publicKeys?.length) {
         throw new Error('No founder public key is available right now.');
       }
 
+      setStatus({ type: '', text: 'Encrypting your message…' });
       const encryptionKeys = await Promise.all(
         publicKeys.map((armoredKey) => openpgp.readKey({ armoredKey }))
       );
@@ -34,9 +42,11 @@ export default function EncryptedMessageForm({
         encryptionKeys,
       });
 
+      setStatus({ type: '', text: 'Sending encrypted message…' });
       await apiRequest('/api/messages/', {
         method: 'POST',
         body: { secret },
+        signal: AbortSignal.timeout(20000),
       });
 
       setName('');
@@ -50,7 +60,9 @@ export default function EncryptedMessageForm({
       console.error(err);
       setStatus({
         type: 'error',
-        text: err.message || 'Not sent. Please try again later.',
+        text: err.name === 'TimeoutError' || err.name === 'AbortError'
+          ? 'The server took too long to respond. Check your connection and try again.'
+          : err.message || 'Not sent. Please try again later.',
       });
     } finally {
       setSubmitting(false);
@@ -77,12 +89,16 @@ export default function EncryptedMessageForm({
         Phone or email
         <input
           name="reach"
+          type="text"
+          autoComplete="email"
+          placeholder="name@example.com or +91 98765 43210"
           maxLength={100}
           required
           value={reach}
           onChange={(e) => setReach(e.target.value)}
         />
       </label>
+      <small>Enter a valid email address or phone number.</small>
 
       <label className="field">
         {messageLabel}

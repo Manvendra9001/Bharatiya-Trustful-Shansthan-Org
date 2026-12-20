@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { apiRequest } from '@/lib/api';
+import { isValidEmail, isValidPhone } from '@/lib/contactValidation';
 
 const PRESET_AMOUNTS = [500, 1000, 2500, 5000];
 const PROGRAMS = [
@@ -35,6 +36,14 @@ export default function DonateForm() {
 
   async function handleDonate(event) {
     event.preventDefault();
+    if (!isValidEmail(donorEmail)) {
+      setStatus({ type: 'error', text: 'Enter a valid email address.' });
+      return;
+    }
+    if (donorPhone && !isValidPhone(donorPhone)) {
+      setStatus({ type: 'error', text: 'Enter a valid phone number or leave it blank.' });
+      return;
+    }
     setLoading(true);
     setStatus({ type: '', text: 'Creating payment order…' });
 
@@ -169,6 +178,8 @@ export default function DonateForm() {
         Email
         <input
           type="email"
+          autoComplete="email"
+          inputMode="email"
           required
           maxLength={120}
           value={donorEmail}
@@ -180,6 +191,9 @@ export default function DonateForm() {
         Phone (optional)
         <input
           type="tel"
+          autoComplete="tel"
+          inputMode="tel"
+          placeholder="+91 98765 43210"
           maxLength={20}
           value={donorPhone}
           onChange={(e) => setDonorPhone(e.target.value)}

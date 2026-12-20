@@ -186,6 +186,23 @@ export default function AdminPage() {
     }
   }
 
+  async function handleDeleteMessage(message) {
+    if (!window.confirm('Permanently delete this message? This cannot be undone.')) {
+      return;
+    }
+    setBusy(true);
+    setStatus({ type: '', text: 'Deleting message…' });
+    try {
+      await apiRequest(`/api/messages/${message.id}/`, { method: 'DELETE' });
+      setMessages((current) => current.filter((item) => item.id !== message.id));
+      setStatus({ type: 'success', text: 'Message deleted.' });
+    } catch (err) {
+      setStatus({ type: 'error', text: err.message || 'Unable to delete this message.' });
+    } finally {
+      setBusy(false);
+    }
+  }
+
   function handleLogout() {
     logout();
     setUser(null);
@@ -383,8 +400,18 @@ export default function AdminPage() {
 
                     {messages.map((msg) => (
                       <div key={msg.id} className="msg-card">
-                        <div className="msg-meta">
-                          {new Date(msg.createdAt).toLocaleString()}
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+                          <div className="msg-meta">
+                            {new Date(msg.createdAt).toLocaleString()}
+                          </div>
+                          <button
+                            type="button"
+                            className="preset-btn"
+                            disabled={busy}
+                            onClick={() => handleDeleteMessage(msg)}
+                          >
+                            Delete
+                          </button>
                         </div>
                         {msg.text}
                       </div>

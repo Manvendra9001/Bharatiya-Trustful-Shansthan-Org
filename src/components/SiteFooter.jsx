@@ -4,16 +4,23 @@ export default function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <strong>{ORGANIZATION_CONTACT.name}</strong>
-        <p>
+        <strong className="footer-title">{ORGANIZATION_CONTACT.name}</strong>
+        <p className="footer-summary">
           Empowering underprivileged children through education and skills,
           building futures rooted in dignity, purpose and hope.
         </p>
         <p className="footer-address">{ORGANIZATION_CONTACT.address}</p>
         <p className="footer-contact">
-          Ph. {ORGANIZATION_CONTACT.landline} · M. {ORGANIZATION_CONTACT.mobile}{' '}
-          · Outreach ({ORGANIZATION_CONTACT.outreachContactName}):{' '}
-          {ORGANIZATION_CONTACT.outreachPhone} ·{' '}
+          <a href={`tel:${ORGANIZATION_CONTACT.landline}`}>
+            Ph. {ORGANIZATION_CONTACT.landline}
+          </a>
+          <a href={`tel:${ORGANIZATION_CONTACT.mobile}`}>
+            M. {ORGANIZATION_CONTACT.mobile}
+          </a>
+          <a href={`tel:${ORGANIZATION_CONTACT.outreachPhone}`}>
+            {ORGANIZATION_CONTACT.outreachContactName}:{' '}
+            {ORGANIZATION_CONTACT.outreachPhone}
+          </a>
           <a href={`mailto:${ORGANIZATION_CONTACT.email}`}>
             {ORGANIZATION_CONTACT.email}
           </a>

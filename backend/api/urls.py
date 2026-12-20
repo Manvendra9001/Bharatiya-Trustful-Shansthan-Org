@@ -4,6 +4,7 @@ from rest_framework_simplejwt.views import TokenRefreshView
 from .views import (
     CreateRazorpayOrderView,
     DonationListView,
+    EncryptedMessageDetailView,
     EncryptedMessageListCreateView,
     FounderKeyView,
     HealthCheckView,
@@ -27,6 +28,11 @@ urlpatterns = [
         'messages/',
         EncryptedMessageListCreateView.as_view(),
         name='messages',
+    ),
+    path(
+        'messages/<uuid:message_id>/',
+        EncryptedMessageDetailView.as_view(),
+        name='message-detail',
     ),
     path('donations/', DonationListView.as_view(), name='donations'),
     path(

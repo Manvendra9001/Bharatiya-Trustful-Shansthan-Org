@@ -102,7 +102,12 @@ export async function apiRequest(path, options = {}) {
   }
 
   if (!response.ok) {
-    const message = data.error || data.detail || `Request failed (${response.status})`;
+    const message =
+      response.status === 502 ||
+      response.status === 503 ||
+      response.status === 504
+        ? 'We couldn’t reach the service right now. Please try again in a moment.'
+        : data.error || data.detail || 'Something went wrong. Please try again.';
     const error = new Error(message);
     error.status = response.status;
     throw error;
